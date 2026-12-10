@@ -3,133 +3,379 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saddle Stitch Thread Calculator</title>
+
+<title>Cuir Tribe Tools - Saddle Stitch Thread Calculator</title>
 
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        max-width: 600px;
-        margin: 40px auto;
-        padding: 20px;
-        line-height: 1.5;
-    }
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    line-height: 1.5;
+    color: #333;
+}
 
-    h1 {
-        text-align: center;
-    }
+h1, h2, h3 {
+    color: #3f2a1d;
+}
 
-    label {
-        display: block;
-        margin-top: 15px;
-        font-weight: bold;
-    }
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
 
-    input {
-        width: 100%;
-        padding: 8px;
-        margin-top: 5px;
-        box-sizing: border-box;
-    }
+.card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #fafafa;
+}
 
-    button {
-        margin-top: 20px;
-        padding: 10px 16px;
-        font-size: 16px;
-        cursor: pointer;
-    }
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
 
-    .result {
-        margin-top: 25px;
-        padding: 15px;
-        background: #f5f5f5;
-        border-radius: 6px;
-    }
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
 
-    .recommended {
-        font-size: 1.2em;
-        font-weight: bold;
-        color: #2c3e50;
-    }
+button {
+    padding: 12px 18px;
+    margin-top: 20px;
+    cursor: pointer;
+    background: #5a3d2b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #734f38;
+}
+
+.result {
+    background: #eef6ee;
+    border-left: 5px solid #2b7a2b;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.big-result {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #1d5f1d;
+}
+
+.reference-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.reference-table th,
+.reference-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.footer {
+    font-size: 0.85em;
+    color: #555;
+    margin-top: 40px;
+}
+
+.feedback {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.beta {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #f0c040;
+    border-radius: 5px;
+    font-size: 0.85em;
+    margin-bottom: 10px;
+}
 </style>
 </head>
+
 <body>
 
-<h1>Saddle Stitch Thread Calculator</h1>
+<div class="header">
+    <div class="beta">Version 2.0 Beta</div>
+    <h1>Cuir Tribe Tools</h1>
+    <p>
+        Practical leatherworking calculators and references built by makers, for makers.
+    </p>
+</div>
 
-<p>
-Estimate how much thread to cut based on seam length, stitch spacing,
-leather thickness, and thread diameter.
-</p>
+<div class="card">
 
-<label for="seamLength">Seam Length (inches)</label>
+<h2>Saddle Stitch Thread Calculator</h2>
+
+<label>Seam Length</label>
 <input type="number" id="seamLength" value="24" step="0.1">
 
-<label for="stitchLength">Stitch Length (mm)</label>
-<input type="number" id="stitchLength" value="5" step="0.1">
+<label>Unit</label>
+<select id="lengthUnit">
+    <option value="in">Inches</option>
+    <option value="cm">Centimeters</option>
+</select>
 
-<label for="leatherThickness">Leather Thickness (mm)</label>
-<input type="number" id="leatherThickness" value="4" step="0.1">
+<label>Iron Spacing (mm)</label>
+<select id="spacing">
+    <option value="2.7">2.7 mm</option>
+    <option value="3.0">3.0 mm</option>
+    <option value="3.38">3.38 mm</option>
+    <option value="3.85">3.85 mm</option>
+    <option value="4.0">4.0 mm</option>
+    <option value="5.0" selected>5.0 mm</option>
+    <option value="6.0">6.0 mm</option>
+    <option value="7.0">7.0 mm</option>
+</select>
 
-<label for="threadDiameter">Thread Diameter (mm)</label>
-<input type="number" id="threadDiameter" value="0.8" step="0.1">
+<h3>Leather Thickness</h3>
 
-<label for="allowance">Extra Allowance (inches)</label>
-<input type="number" id="allowance" value="12" step="1">
+<label>Layer 1 (oz)</label>
+<input type="number" id="layer1" value="4">
+
+<label>Layer 2 (oz)</label>
+<input type="number" id="layer2" value="4">
+
+<label>Layer 3 (oz)</label>
+<input type="number" id="layer3" value="0">
+
+<label>Thread</label>
+<select id="thread">
+<option value="0.51|Fil Au Chinois 832|3.38–3.85 mm|002">
+Fil Au Chinois 832 (0.51 mm)
+</option>
+
+<option value="0.63|Fil Au Chinois 632|3.85–4.0 mm|002">
+Fil Au Chinois 632 (0.63 mm)
+</option>
+
+<option value="0.77|Fil Au Chinois 532|4.0–5.0 mm|001">
+Fil Au Chinois 532 (0.77 mm)
+</option>
+
+<option value="0.90|Fil Au Chinois 432|5.0–6.0 mm|1/0">
+Fil Au Chinois 432 (0.90 mm)
+</option>
+
+<option value="0.35|MeiSi Super Fine 0.35|2.7–3.0 mm|004">
+MeiSi Super Fine 0.35 mm
+</option>
+
+<option value="0.45|MeiSi Super Fine 0.45|3.0–3.38 mm|004">
+MeiSi Super Fine 0.45 mm
+</option>
+
+<option value="0.55|MeiSi Super Fine 0.55|3.38–3.85 mm|002">
+MeiSi Super Fine 0.55 mm
+</option>
+
+<option value="0.65|MeiSi Super Fine 0.65|3.85–4.0 mm|002">
+MeiSi Super Fine 0.65 mm
+</option>
+
+<option value="0.75|MeiSi Super Fine 0.75|4.0–5.0 mm|001">
+MeiSi Super Fine 0.75 mm
+</option>
+
+<option value="0.85|MeiSi Super Fine 0.85|5.0–6.0 mm|001">
+MeiSi Super Fine 0.85 mm
+</option>
+
+<option value="0.45|MeiSi Xiange 0.45|3.0–3.38 mm|004">
+MeiSi Xiange 0.45 mm
+</option>
+
+<option value="0.55|MeiSi Xiange 0.55|3.38–3.85 mm|002">
+MeiSi Xiange 0.55 mm
+</option>
+
+<option value="0.65|MeiSi Xiange 0.65|3.85–4.0 mm|002">
+MeiSi Xiange 0.65 mm
+</option>
+
+<option value="0.75|MeiSi Xiange 0.75|4.0–5.0 mm|001">
+MeiSi Xiange 0.75 mm
+</option>
+
+<option value="0.85|MeiSi Xiange 0.85|5.0–6.0 mm|001">
+MeiSi Xiange 0.85 mm
+</option>
+
+<option value="0.6|Tiger 0.6|4.0–5.0 mm|001">
+Tiger (Ritza 25) 0.6 mm
+</option>
+
+<option value="0.8|Tiger 0.8|5.0–6.0 mm|001">
+Tiger (Ritza 25) 0.8 mm
+</option>
+
+<option value="1.0|Tiger 1.0|6.0 mm+|1/0">
+Tiger (Ritza 25) 1.0 mm
+</option>
+
+<option value="1.2|Tiger 1.2|7.0 mm+|1/0–2/0">
+Tiger (Ritza 25) 1.2 mm
+</option>
+
+<option value="0.5|Vinymo MBT #8|3.38–3.85 mm|002">
+Vinymo MBT #8
+</option>
+
+<option value="0.6|Vinymo MBT #5|4.0–5.0 mm|001">
+Vinymo MBT #5
+</option>
+
+<option value="0.8|Vinymo MBT #1|5.0–6.0 mm|001">
+Vinymo MBT #1
+</option>
+
+</select>
 
 <button onclick="calculate()">Calculate</button>
 
-<div class="result" id="result">
+<div id="result" class="result">
 Enter values and click Calculate.
+</div>
+
+</div>
+
+<div class="card">
+<details>
+<summary><strong>Iron Spacing and SPI Reference</strong></summary>
+
+<table class="reference-table">
+<tr><th>Iron Spacing</th><th>Approx. SPI</th></tr>
+<tr><td>2.7 mm</td><td>9.4</td></tr>
+<tr><td>3.0 mm</td><td>8.5</td></tr>
+<tr><td>3.38 mm</td><td>7.5</td></tr>
+<tr><td>3.85 mm</td><td>6.6</td></tr>
+<tr><td>4.0 mm</td><td>6.35</td></tr>
+<tr><td>5.0 mm</td><td>5.1</td></tr>
+<tr><td>6.0 mm</td><td>4.2</td></tr>
+<tr><td>7.0 mm</td><td>3.6</td></tr>
+</table>
+
+</details>
+</div>
+
+<div class="feedback">
+<h3>Help Improve This Calculator</h3>
+<p>
+Used this tool on a real project? Share your results and help improve future versions.
+</p>
+
+<a href="YOUR-FORMS-LINK-HERE" target="_blank">
+<button>Submit Feedback</button>
+</a>
+</div>
+
+<div class="footer">
+
+<p><strong>Disclaimer:</strong> The calculations and recommendations provided by this tool are estimates only and are intended for planning purposes. Actual thread usage may vary based on materials, thread type, leather thickness, hole geometry, stitching technique, project design, tension, backstitching method, and user input. No warranty is expressed or implied regarding the accuracy of any calculation or recommendation. Users are responsible for verifying results and determining the suitability of all materials and methods for their specific projects. Cuir Tribe and its contributors assume no liability for errors, omissions, material waste, project outcomes, or damages arising from the use of this tool.</p>
+
+<p>
+© 2026 Cuir Tribe. All calculations and recommendations are provided for informational purposes only and should be independently verified before use.
+</p>
+
 </div>
 
 <script>
 function calculate() {
-    const L_in = parseFloat(document.getElementById('seamLength').value);
-    const S = parseFloat(document.getElementById('stitchLength').value);
-    const T = parseFloat(document.getElementById('leatherThickness').value);
-    const D = parseFloat(document.getElementById('threadDiameter').value);
-    const allowance_in = parseFloat(document.getElementById('allowance').value);
 
-    const L_mm = L_in * 25.4;
-    const stitchCount = L_mm / S;
+let seam = parseFloat(document.getElementById('seamLength').value);
 
-    const pathPerStitch = Math.sqrt(
-        (S * S) +
-        (T * T)
+let unit = document.getElementById('lengthUnit').value;
+
+let spacing = parseFloat(document.getElementById('spacing').value);
+
+let layer1 = parseFloat(document.getElementById('layer1').value) || 0;
+let layer2 = parseFloat(document.getElementById('layer2').value) || 0;
+let layer3 = parseFloat(document.getElementById('layer3').value) || 0;
+
+let ounces = layer1 + layer2 + layer3;
+
+let thicknessMM = ounces * 0.4;
+
+let threadData = document.getElementById('thread').value.split('|');
+
+let diameter = parseFloat(threadData[0]);
+let threadName = threadData[1];
+let ironRecommendation = threadData[2];
+let needle = threadData[3];
+
+let seamMM =
+    unit === 'in'
+    ? seam * 25.4
+    : seam * 10;
+
+let stitchCount = seamMM / spacing;
+
+let pathPerStitch =
+    Math.sqrt(
+        (spacing * spacing) +
+        (thicknessMM * thicknessMM)
     );
 
-    const correctionFactor =
-        1 + (D / (2 * S));
+let baseThread =
+    2 * stitchCount * pathPerStitch;
 
-    const thread_mm =
-        2 *
-        stitchCount *
-        pathPerStitch *
-        correctionFactor;
+let correctionFactor =
+    1 + (diameter / (2 * spacing));
 
-    const total_mm =
-        thread_mm +
-        (allowance_in * 25.4);
+let adjusted =
+    baseThread * correctionFactor;
 
-    const total_in =
-        total_mm / 25.4;
+let practical =
+    adjusted * 1.15;
 
-    const total_ft =
-        total_in / 12;
+let finalMM =
+    practical + (12 * 25.4);
 
-    const multiplier =
-        total_in / L_in;
+let totalInches =
+    finalMM / 25.4;
 
-    document.getElementById("result").innerHTML = `
-        <div class="recommended">
-            Cut ${total_in.toFixed(1)} inches (${total_ft.toFixed(2)} ft)
-        </div>
-        <br>
-        Stitch Count: ${stitchCount.toFixed(0)}<br>
-        Multiplier: ${multiplier.toFixed(2)} × seam length<br>
-        Total Thread: ${total_in.toFixed(1)} inches<br>
-        Total Thread: ${total_ft.toFixed(2)} feet
-    `;
+let totalFeet =
+    totalInches / 12;
+
+let multiplier =
+    totalInches /
+    (unit === 'in'
+        ? seam
+        : seam / 2.54);
+
+document.getElementById('result').innerHTML =
+`
+<div class="big-result">
+Cut ${totalInches.toFixed(1)} inches (${totalFeet.toFixed(2)} ft)
+</div>
+
+<br>
+
+<strong>Thread:</strong> ${threadName}<br>
+<strong>Thread Diameter:</strong> ${diameter} mm<br>
+<strong>Estimated Stitch Count:</strong> ${Math.round(stitchCount)}<br>
+<strong>Total Leather Thickness:</strong> ${ounces.toFixed(1)} oz (${thicknessMM.toFixed(2)} mm)<br>
+<strong>Multiplier:</strong> ${multiplier.toFixed(2)}× seam length<br>
+
+<hr>
+
+<strong>Suggested Iron Spacing:</strong> ${ironRecommendation}<br>
+<strong>Recommended John James Harness Needle:</strong> ${needle}
+`;
 }
 </script>
 
