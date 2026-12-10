@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saddle Stitch Thread Calculator</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        line-height: 1.5;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        box-sizing: border-box;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 16px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .result {
+        margin-top: 25px;
+        padding: 15px;
+        background: #f5f5f5;
+        border-radius: 6px;
+    }
+
+    .recommended {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+</style>
+</head>
+<body>
+
+<h1>Saddle Stitch Thread Calculator</h1>
+
+<p>
+Estimate how much thread to cut based on seam length, stitch spacing,
+leather thickness, and thread diameter.
+</p>
+
+<label for="seamLength">Seam Length (inches)</label>
+<input type="number" id="seamLength" value="24" step="0.1">
+
+<label for="stitchLength">Stitch Length (mm)</label>
+<input type="number" id="stitchLength" value="5" step="0.1">
+
+<label for="leatherThickness">Leather Thickness (mm)</label>
+<input type="number" id="leatherThickness" value="4" step="0.1">
+
+<label for="threadDiameter">Thread Diameter (mm)</label>
+<input type="number" id="threadDiameter" value="0.8" step="0.1">
+
+<label for="allowance">Extra Allowance (inches)</label>
+<input type="number" id="allowance" value="12" step="1">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="result">
+Enter values and click Calculate.
+</div>
+
+<script>
+function calculate() {
+    const L_in = parseFloat(document.getElementById('seamLength').value);
+    const S = parseFloat(document.getElementById('stitchLength').value);
+    const T = parseFloat(document.getElementById('leatherThickness').value);
+    const D = parseFloat(document.getElementById('threadDiameter').value);
+    const allowance_in = parseFloat(document.getElementById('allowance').value);
+
+    const L_mm = L_in * 25.4;
+    const stitchCount = L_mm / S;
+
+    const pathPerStitch = Math.sqrt(
+        (S * S) +
+        (T * T)
+    );
+
+    const correctionFactor =
+        1 + (D / (2 * S));
+
+    const thread_mm =
+        2 *
+        stitchCount *
+        pathPerStitch *
+        correctionFactor;
+
+    const total_mm =
+        thread_mm +
+        (allowance_in * 25.4);
+
+    const total_in =
+        total_mm / 25.4;
+
+    const total_ft =
+        total_in / 12;
+
+    const multiplier =
+        total_in / L_in;
+
+    document.getElementById("result").innerHTML = `
+        <div class="recommended">
+            Cut ${total_in.toFixed(1)} inches (${total_ft.toFixed(2)} ft)
+        </div>
+        <br>
+        Stitch Count: ${stitchCount.toFixed(0)}<br>
+        Multiplier: ${multiplier.toFixed(2)} × seam length<br>
+        Total Thread: ${total_in.toFixed(1)} inches<br>
+        Total Thread: ${total_ft.toFixed(2)} feet
+    `;
+}
+</script>
+
+</body>
+</html>
