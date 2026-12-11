@@ -2,58 +2,114 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuir Tribe Tools - Saddle Stitch Thread Calculator</title>
 <style>
-body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.5;color:#333}
-h1,h2{color:#4a2f20}.card{border:1px solid #ddd;border-radius:8px;padding:20px;margin-bottom:20px;background:#fafafa}
-label{display:block;margin-top:10px;font-weight:bold}
-input,select{width:100%;padding:8px;box-sizing:border-box}
-input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-button{padding:12px 18px;background:#5a3d2b;color:#fff;border:none;border-radius:5px;cursor:pointer;margin-top:15px}
-.result{background:#eef6ee;border-left:5px solid #2b7a2b;padding:15px;margin-top:20px}.big{font-size:1.5em;font-weight:bold}
-table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px}
+body{font:16px/1.5 Arial,sans-serif;max-width:900px;margin:auto;padding:20px;color:#333}h1,h2{color:#4a2f20}.card{border:1px solid #ddd;border-radius:8px;padding:20px;margin-bottom:20px;background:#fafafa}label{display:block;margin-top:12px;font-weight:bold}input,select{width:100%;padding:9px;box-sizing:border-box}button{padding:12px 18px;background:#5a3d2b;color:white;border:0;border-radius:5px;cursor:pointer;margin-top:15px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2469a0;outline-offset:2px}.result{background:#eef6ee;border-left:5px solid #2b7a2b;padding:15px;margin-top:20px}.error{background:#fff1f0;border-left-color:#b42318}.big{font-size:1.5em;font-weight:bold}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:7px;text-align:left}th{background:#eee}small{color:#555}
 </style>
 </head>
 <body>
 <h1>Cuir Tribe Tools</h1>
 <p>Practical leatherworking calculators and references built by makers, for makers.</p>
-<div class="card">
+<section class="card">
 <h2>Saddle Stitch Thread Calculator</h2>
-<label>Seam Length</label><input type="number" id="seamLength" value="24" step="0.1">
-<label>Units</label><select id="lengthUnit"><option value="in">Inches</option><option value="cm">Centimeters</option><option value="mm">Millimeters</option></select>
-<label>Iron Spacing</label><select id="spacing" onchange="toggleSpacing()"><option>2.7</option><option>3.0</option><option>3.38</option><option>3.85</option><option>4.0</option><option selected>5.0</option><option>6.0</option><option>7.0</option><option value="custom">Custom...</option></select>
-<div id="customSpacingDiv" style="display:none"><label>Custom Iron Spacing (mm)</label><input type="number" id="customSpacing" step="0.01"></div>
-<label>Leather Thickness</label><input type="number" id="thickness" value="4.0" step="0.1">
-<label>Thickness Units</label><select id="thicknessUnit"><option value="mm">Millimeters (mm)</option><option value="oz">Ounces (oz)</option></select>
-<label>Thread</label><select id="thread" onchange="toggleThread()">
-<option value="0.51|Fil Au Chinois 832|3.38–3.85 mm|002">Fil Au Chinois 832 (0.51 mm)</option>
-<option value="0.63|Fil Au Chinois 632|3.85–4.0 mm|002" selected>Fil Au Chinois 632 (0.63 mm)</option>
-<option value="0.77|Fil Au Chinois 532|4.0–5.0 mm|001">Fil Au Chinois 532 (0.77 mm)</option>
-<option value="0.90|Fil Au Chinois 432|5.0–6.0 mm|1/0">Fil Au Chinois 432 (0.90 mm)</option>
+<label for="seamLength">Seam Length</label><input type="number" id="seamLength" value="200" step="0.1" min="0">
+<label for="lengthUnit">Units</label><select id="lengthUnit"><option value="in">Inches</option><option value="cm">Centimeters</option><option value="mm" selected>Millimeters</option></select>
+<label for="spacing">Iron Spacing (mm)</label><select id="spacing"><option>2.7</option><option selected>3.0</option><option>3.38</option><option>3.85</option><option>4.0</option><option>5.0</option><option>6.0</option><option>7.0</option><option value="custom">Custom...</option></select>
+<div id="customSpacingDiv" hidden><label for="customSpacing">Custom Iron Spacing (mm)</label><input type="number" id="customSpacing" step="0.01" min="0"></div>
+<label for="thickness">Leather Thickness</label><input type="number" id="thickness" value="4.0" step="0.1" min="0">
+<label for="thicknessUnit">Thickness Units</label><select id="thicknessUnit"><option value="mm">Millimeters (mm)</option><option value="oz">Ounces (oz)</option></select>
+<label for="thread">Thread</label><select id="thread">
+<option value="0.51|Fil Au Chinois 832|2.7 mm|002">Fil Au Chinois 832 (0.51 mm)</option>
+<option value="0.63|Fil Au Chinois 632|3.0–4.0 mm|002" selected>Fil Au Chinois 632 (0.63 mm)</option>
+<option value="0.77|Fil Au Chinois 532|5.0 mm+|001">Fil Au Chinois 532 (0.77 mm)</option>
+<option value="0.90|Fil Au Chinois 432|5.0 mm+|1/0">Fil Au Chinois 432 (0.90 mm)</option>
 <option value="0.35|MeiSi Super Fine 0.35|2.7–3.0 mm|004">MeiSi Super Fine 0.35 mm</option>
 <option value="0.45|MeiSi Super Fine 0.45|3.0–3.38 mm|004">MeiSi Super Fine 0.45 mm</option>
 <option value="0.55|MeiSi Super Fine 0.55|3.38–3.85 mm|002">MeiSi Super Fine 0.55 mm</option>
 <option value="0.65|MeiSi Super Fine 0.65|3.85–4.0 mm|002">MeiSi Super Fine 0.65 mm</option>
 <option value="0.75|MeiSi Super Fine 0.75|4.0–5.0 mm|001">MeiSi Super Fine 0.75 mm</option>
-<option value="0.85|MeiSi Super Fine 0.85|5.0–6.0 mm|001">MeiSi Super Fine 0.85 mm</option>
+<option value="0.85|MeiSi Super Fine 0.85|5.0–7.0 mm|001">MeiSi Super Fine 0.85 mm</option>
 <option value="0.45|MeiSi Xiange 0.45|3.0–3.38 mm|004">MeiSi Xiange 0.45 mm</option>
 <option value="0.55|MeiSi Xiange 0.55|3.38–3.85 mm|002">MeiSi Xiange 0.55 mm</option>
 <option value="0.65|MeiSi Xiange 0.65|3.85–4.0 mm|002">MeiSi Xiange 0.65 mm</option>
 <option value="0.75|MeiSi Xiange 0.75|4.0–5.0 mm|001">MeiSi Xiange 0.75 mm</option>
-<option value="0.85|MeiSi Xiange 0.85|5.0–6.0 mm|001">MeiSi Xiange 0.85 mm</option>
-<option value="0.6|Tiger 0.6|4.0–5.0 mm|001">Tiger 0.6 mm</option><option value="0.8|Tiger 0.8|5.0–6.0 mm|001">Tiger 0.8 mm</option><option value="1.0|Tiger 1.0|6.0 mm+|1/0">Tiger 1.0 mm</option><option value="1.2|Tiger 1.2|7.0 mm+|1/0–2/0">Tiger 1.2 mm</option>
-<option value="0.5|Vinymo MBT #8|3.38–3.85 mm|002">Vinymo MBT #8</option><option value="0.6|Vinymo MBT #5|4.0–5.0 mm|001">Vinymo MBT #5</option><option value="0.8|Vinymo MBT #1|5.0–6.0 mm|001">Vinymo MBT #1</option>
+<option value="0.85|MeiSi Xiange 0.85|5.0–7.0 mm|001">MeiSi Xiange 0.85 mm</option>
+<option value="0.6|Tiger 0.6|4.0–5.0 mm|001">Tiger 0.6 mm</option>
+<option value="0.8|Tiger 0.8|5.0–6.0 mm|001">Tiger 0.8 mm</option>
+<option value="1.0|Tiger 1.0|6.0 mm+|1/0">Tiger 1.0 mm</option>
+<option value="1.2|Tiger 1.2|7.0 mm+|1/0–2/0">Tiger 1.2 mm</option>
+<option value="0.5|Vinymo MBT #8|3.38–3.85 mm|002">Vinymo MBT #8</option>
+<option value="0.6|Vinymo MBT #5|4.0–5.0 mm|001">Vinymo MBT #5</option>
+<option value="0.8|Vinymo MBT #1|5.0–7.0 mm|001">Vinymo MBT #1</option>
 <option value="custom">Custom Thread Diameter...</option></select>
-<div id="customThreadDiv" style="display:none"><label>Custom Thread Diameter (mm)</label><input type="number" id="customThreadDiameter" step="0.01"></div>
-<button onclick="calculate()">Calculate</button><div id="result" class="result">Enter values and click Calculate.</div></div>
-<div class="card"><details><summary><strong>Iron Spacing and SPI Reference</strong></summary><table><tr><th>Iron</th><th>SPI</th></tr><tr><td>2.7</td><td>9.4</td></tr><tr><td>3.0</td><td>8.5</td></tr><tr><td>3.38</td><td>7.5</td></tr><tr><td>3.85</td><td>6.6</td></tr><tr><td>4.0</td><td>6.35</td></tr><tr><td>5.0</td><td>5.1</td></tr><tr><td>6.0</td><td>4.2</td></tr><tr><td>7.0</td><td>3.6</td></tr></table></details></div>
+<div id="customThreadDiv" hidden><label for="customThreadDiameter">Custom Thread Diameter (mm)</label><input type="number" id="customThreadDiameter" step="0.01" min="0"></div>
+<button type="button" id="calculateButton">Calculate</button>
+<div id="result" class="result" role="status" aria-live="polite">Enter values and click Calculate.</div>
+</section>
+<section class="card"><details><summary><strong>Iron Spacing and SPI Reference</strong></summary><div style="overflow-x:auto"><table><thead><tr><th>Iron (mm)</th><th>SPI</th><th>Fil Au Chinois</th><th>MeiSi</th><th>Tiger</th><th>Vinymo MBT</th><th>John James Needle</th></tr></thead><tbody>
+<tr><td>2.7</td><td>9.4</td><td>832</td><td>Super Fine 0.35</td><td>—</td><td>—</td><td>004 / 002</td></tr>
+<tr><td>3.0</td><td>8.5</td><td>632</td><td>Super Fine 0.35 / 0.45; Xiange 0.45</td><td>—</td><td>—</td><td>004 / 002</td></tr>
+<tr><td>3.38</td><td>7.5</td><td>632</td><td>Super Fine 0.45 / 0.55; Xiange 0.45 / 0.55</td><td>—</td><td>MBT #8</td><td>004 / 002</td></tr>
+<tr><td>3.85</td><td>6.6</td><td>632</td><td>Super Fine 0.55 / 0.65; Xiange 0.55 / 0.65</td><td>—</td><td>MBT #8</td><td>002</td></tr>
+<tr><td>4.0</td><td>6.35</td><td>632</td><td>Super Fine 0.65 / 0.75; Xiange 0.65 / 0.75</td><td>0.6</td><td>MBT #5</td><td>002 / 001</td></tr>
+<tr><td>5.0</td><td>5.1</td><td>532</td><td>Super Fine 0.75 / 0.85; Xiange 0.75 / 0.85</td><td>0.6 / 0.8</td><td>MBT #5 / #1</td><td>001</td></tr>
+<tr><td>6.0</td><td>4.2</td><td>532</td><td>Super Fine 0.85; Xiange 0.85</td><td>0.8 / 1.0</td><td>MBT #1</td><td>001 / 1/0</td></tr>
+<tr><td>7.0</td><td>3.6</td><td>532 / 432</td><td>Super Fine 0.85; Xiange 0.85</td><td>1.0 / 1.2</td><td>MBT #1</td><td>001 / 1/0–2/0</td></tr>
+</tbody></table></div><p><small>Brand-specific suggestions are starting points, not manufacturer-endorsed specifications. Larger iron spacing is not necessarily required for heavier thread. Verify needle and thread compatibility for your project.</small></p></details></section>
 <p><strong>Feedback Form Coming Soon</strong><br>Version 2.0 Beta – Feedback welcome.</p>
 <p><strong>Disclaimer:</strong> The calculations and recommendations provided by this tool are estimates only and are intended for planning purposes. Actual thread usage may vary based on materials, thread type, leather thickness, hole geometry, stitching technique, project design, tension, backstitching method, and user input. No warranty is expressed or implied regarding the accuracy of any calculation or recommendation. Users are responsible for verifying results and determining the suitability of all materials and methods for their specific projects. Cuir Tribe and its contributors assume no liability for errors, omissions, material waste, project outcomes, or damages arising from the use of this tool.</p>
 <script>
-function toggleThread(){document.getElementById('customThreadDiv').style.display=document.getElementById('thread').value==='custom'?'block':'none'}
-function toggleSpacing(){document.getElementById('customSpacingDiv').style.display=document.getElementById('spacing').value==='custom'?'block':'none'}
-function calculate(){let seam=parseFloat(seamLength.value)||0;let unit=lengthUnit.value;let seamMM=unit==='in'?seam*25.4:unit==='cm'?seam*10:seam;let spacing=spacing=document.getElementById('spacing').value==='custom'?parseFloat(customSpacing.value):parseFloat(document.getElementById('spacing').value);let thickness=parseFloat(document.getElementById('thickness').value)||0;let thicknessMM=thicknessUnit.value==='oz'?thickness*0.4:thickness;let oz=thicknessUnit.value==='oz'?thickness:thicknessMM/0.4;let diameter,name,iron,needle;let sel=thread.value;if(sel==='custom'){diameter=parseFloat(customThreadDiameter.value)||0.6;name='Custom Thread';if(diameter<=0.40){iron='2.7–3.0 mm';needle='004';}else if(diameter<=0.55){iron='3.0–3.85 mm';needle='002';}else if(diameter<=0.75){iron='3.85–5.0 mm';needle='001';}else if(diameter<=0.95){iron='5.0–6.0 mm';needle='1/0';}else{iron='6.0 mm+';needle='1/0–2/0';}}else{let d=sel.split('|');diameter=parseFloat(d[0]);name=d[1];iron=d[2];needle=d[3];}
-let stitchCount=seamMM/spacing;let path=Math.sqrt(spacing*spacing+thicknessMM*thicknessMM);let base=2*stitchCount*path;let adjusted=base*(1+(diameter/(2*spacing)));let practical=adjusted*1.15;let finalMM=practical+304.8;let inches=finalMM/25.4;let feet=inches/12;let mult=inches/(unit==='in'?seam:seamMM/25.4);
-result.innerHTML='<div class="big">Cut '+inches.toFixed(1)+' inches ('+feet.toFixed(2)+' ft)</div><hr><b>Thread:</b> '+name+'<br><b>Estimated Stitch Count:</b> '+Math.round(stitchCount)+'<br><b>Leather Thickness:</b> '+thicknessMM.toFixed(2)+' mm ('+oz.toFixed(1)+' oz)<br><b>Multiplier:</b> '+mult.toFixed(2)+'× seam length<br><hr><b>Suggested Iron Spacing:</b> '+iron+'<br><b>Recommended John James Needle:</b> '+needle;}
-</script></body></html>
+'use strict';
+const field = id => document.getElementById(id);
+function toggleThread(){field('customThreadDiv').hidden=field('thread').value!=='custom';}
+function toggleSpacing(){field('customSpacingDiv').hidden=field('spacing').value!=='custom';}
+function positiveNumber(id,label){const input=field(id),n=Number(input.value);if(input.value.trim()===''||!Number.isFinite(n)||n<=0)throw Error(label+' must be greater than zero.');return n;}
+function calculate(){
+ const output=field('result');
+ try{
+  const seam=positiveNumber('seamLength','Seam length');
+  const unit=field('lengthUnit').value;
+  const seamMM=unit==='in'?seam*25.4:unit==='cm'?seam*10:seam;
+  const spacing=field('spacing').value==='custom'?positiveNumber('customSpacing','Custom iron spacing'):Number(field('spacing').value);
+  const thickness=positiveNumber('thickness','Leather thickness');
+  const thicknessMM=field('thicknessUnit').value==='oz'?thickness*0.4:thickness;
+  const oz=thicknessMM/0.4;
+  const selection=field('thread').value;
+  let diameter,name,iron,needle;
+  if(selection==='custom'){
+   diameter=positiveNumber('customThreadDiameter','Custom thread diameter');name='Custom Thread';
+   if(diameter<=0.4){iron='2.7–3.0 mm';needle='004';}
+   else if(diameter<=0.55){iron='3.0–3.85 mm';needle='002';}
+   else if(diameter<=0.75){iron='3.85–5.0 mm';needle='001';}
+   else if(diameter<=0.95){iron='5.0–6.0 mm';needle='1/0';}
+   else{iron='6.0 mm+';needle='1/0–2/0';}
+  }else{[diameter,name,iron,needle]=selection.split('|');diameter=Number(diameter);}
+  // Calibrated baseline: 4x seam length at 3.0 mm spacing and 4.0 mm thickness.
+  // Scale by the geometric thread path per stitch relative to the baseline.
+  // The 4x includes handling and backstitching; no extra fixed allowance is added.
+  const baselinePathRatio=Math.hypot(3,4)/3;
+  const pathRatio=Math.hypot(spacing,thicknessMM)/spacing;
+  const multiplier=4*pathRatio/baselinePathRatio;
+  const cutMM=seamMM*multiplier;
+  const inches=cutMM/25.4,feet=inches/12,stitches=seamMM/spacing;
+  if(![multiplier,cutMM,inches,feet,stitches].every(Number.isFinite)||cutMM>1e12)throw Error('Values are too large to calculate.');
+  output.classList.remove('error');
+  output.innerHTML='<div class="big">Cut '+cutMM.toFixed(1)+' mm ('+inches.toFixed(1)+' inches / '+feet.toFixed(2)+' ft)</div>'+
+   '<hr><b>Thread:</b> '+name+'<br><b>Estimated Stitch Count:</b> '+Math.round(stitches)+
+   '<br><b>Leather Thickness:</b> '+thicknessMM.toFixed(2)+' mm ('+oz.toFixed(1)+' oz)'+
+   '<br><b>Multiplier:</b> '+multiplier.toFixed(2)+'× seam length'+
+   '<br><small>Based on a 4.0× allowance at 3.0 mm iron spacing and 4.0 mm leather thickness; adjusted for stitch spacing and leather thickness. Includes handling and backstitching.</small>'+
+   '<hr><b>Iron Spacing Used in Calculation:</b> '+spacing+' mm'+
+   '<br><b>Suggested Iron Spacing for Selected Thread:</b> '+iron+
+   '<br><em>You will need to recalculate thread usage if you use the suggested iron size.</em>'+
+   '<br><b>Recommended John James Needle:</b> '+needle;
+ }catch(e){output.classList.add('error');output.textContent=e.message;}
+}
+field('thread').addEventListener('change',toggleThread);
+field('spacing').addEventListener('change',toggleSpacing);
+field('calculateButton').addEventListener('click',calculate);
+toggleThread();toggleSpacing();
+</script>
+</body>
+</html>
